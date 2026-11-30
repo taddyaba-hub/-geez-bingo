@@ -1,11 +1,11 @@
-import hashlib
+import os, import hashlib
 import sqlite3
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
 
-API_TOKEN = 'YOUR_BOT_TOKEN_HERE'  # ከ BotFather ያገኘኸውን ቶክን እዚህ አስገባ
-ADMIN_ID = 123456789               # የራስህን የቴሌግራም ID (ቁጥር ብቻ) እዚህ አስገባ
-WEB_APP_URL = 'https://your-bingo-game-url.com' # የዌብ አፑን ሊንክ እዚህ አስገባ
+API_TOKEN = os.getenv("API-TOKEN")  # ከ BotFather ያገኘኸውን ቶክን እዚህ አስገባ
+ADMIN_ID =5468058064 # የራስህን የቴሌግራም ID (ቁጥር ብቻ) እዚህ አስገባ
+WEB_APP_URL = 'https://onrender.com' # የዌብ አፑን ሊንክ እዚህ አስገባ
 TELEBIRR_NUMBER = "0961875721"
 
 bot = telebot.TeleBot(API_TOKEN)
