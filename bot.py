@@ -1,4 +1,39 @@
-import os,  hashlib
+import os
+from threading import Thread
+from flask import Flask
+import telebot
+
+# 1. የFlask Web Server ማስጀመሪያ (ለRender Port ችግር መፍትሄ)
+app = Flask(name)
+
+@app.route('/')
+def home():
+    return "Geez-Bingo Bot is running!"
+
+def run_web():
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port)
+
+def keep_alive():
+    t = Thread(target=run_web)
+    t.start()
+
+# 2. የእርስዎ የቴሌግራም ቦት ኮድ
+# (Tokenዎን በ Render Environment Variables ውስጥ BOT_TOKEN ብለው ካስገቡት እንደዚህ ይጠቀሙ)
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "የእርስዎን_BOT_TOKEN_እዚህ_ያስገቡ")
+bot = telebot.TeleBot(BOT_TOKEN)
+
+# --- የእርስዎን የቦት መልእክቶች እና ትዕዛዞች (Handlers) እዚህ ጋር ያስገቡ ---
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "እንኳን ደህና መጡ!")
+
+# ------------------------------------------------------------------
+
+# 3. መጀመሪያ Web Serverን ከዚያ ቦቱን ማስነሳት
+if name == "main":
+    keep_alive()
+    bot.infinity_polling() os,  hashlib
 import sqlite3
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
